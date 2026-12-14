@@ -1,0 +1,21 @@
+#+TITLE: cl-vcs-kit
+#+DESCRIPTION: Typed Common Lisp interfaces to Git, GHQ, and registered VCS backends
+#+SITE_URL: https://nerima-lisp.github.io/cl-vcs-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-vcs-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][core-concepts]]
+  - [[file:src/guide/operations.org][operations]]
+  - [[file:src/guide/structured-observations.org][structured observations]]
+  - [[file:src/guide/async.org][asynchronous tasks]]
+  - [[file:src/guide/ghq.org][GHQ]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][architecture]]
+  - [[file:src/reference/conditions.org][conditions]]
+  - [[file:src/reference/compatibility.org][compatibility]]
+- Project
+  - [[file:src/project/development.org][development]]
+  - [[file:src/project/release-v0.3.0.org][v0.3.0 release notes]]

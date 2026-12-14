@@ -38,7 +38,12 @@
     };
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     paredit-cli = {
@@ -64,6 +69,7 @@
       cl-host-kit,
       cl-codec-kit,
       cl-nix-forge,
+      orgsite,
       paredit-cli,
       treefmt-nix,
       ...
@@ -184,12 +190,8 @@
         ctx.pkgs.ghq
       ];
       docs = {
-        root = ./.;
-        fileset = nixpkgs.lib.fileset.unions [
-          ./docs/mkdocs.yml
-          ./docs/src
-        ];
-        mkdocsYmlName = "docs/mkdocs.yml";
+        root = ./docs;
+        inherit orgsite;
       };
       extraOutputs = ctx: {
         checks.paredit-lint = paredit-cli.lib.${ctx.system}.mkLintCheck {

@@ -162,7 +162,7 @@ own handler.
 ON-SUCCESS and ON-FAILURE are positional. This keeps the call shaped like
 RUN-GHQ/CHECKED, which takes execution options as a flat &REST. A &KEY form
 would satisfy the three-required-argument limit of the org API standard, but
-would change the public calling convention. See reference/api.md."
+would change the public calling convention. See reference/api.org."
   (with-vcs-result (result on-success on-failure)
     (apply #'run-ghq/checked command arguments options)))
 

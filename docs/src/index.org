@@ -1,0 +1,45 @@
+#+TITLE: cl-vcs-kit
+=cl-vcs-kit= provides Common Lisp interfaces for Git, GHQ, and additional version-control backends registered through one backend-neutral API. The library keeps the raw process result available while also providing typed repository, status, diff, reference, worktree, and submodule observations.
+
+* Status
+The public API includes:
+
+- direct Git and GHQ command wrappers;
+- automatic repository discovery through backend marker directories;
+- backend registration, capability inspection, and operation mappings;
+- structured Git observations for status, diffs, references, conflicts, worktrees, and submodules;
+- synchronous and asynchronous process tasks with cancellation and event cursors.
+
+* Guides
+- [[file:getting-started.org][Getting started]] — installation and the first backend-neutral call.
+- [[file:guide/core-concepts.org][Core concepts]] — repository handles, detection, and process results.
+- [[file:guide/operations.org][Operations]] — raw commands, normalized operations, and custom backends.
+- [[file:guide/structured-observations.org][Structured observations]] — typed results for common Git queries.
+- [[file:guide/async.org][Asynchronous tasks]] — cancellation and event delivery.
+- [[file:guide/ghq.org][GHQ]] — repository discovery and GHQ management.
+
+The [[file:reference/api.org][reference section]] lists the public API. [[file:reference/compatibility.org][Compatibility]] defines the boundary between backend-neutral and Git-defined features.
+
+* Minimal example
+#+begin_src lisp
+(asdf:load-system "cl-vcs-kit")
+
+(let ((repository
+        (vcs-kit:open-vcs-repository #p"/work/project/")))
+  (vcs-kit:process-result-stdout
+   (vcs-kit:vcs-status repository "--porcelain")))
+#+end_src
+
+The operation wrappers return the process-kit result object. Use the structured readers when the application needs typed observations instead of parsing command output itself.
+
+* Nix workflow
+Run:
+
+#+begin_src sh
+nix develop
+nix run .#test
+nix flake check
+nix build .#docs
+#+end_src
+
+See [[file:project/development.org][development]] for the local orgsite command and verification requirements.
